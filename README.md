@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# steven
 
-## Getting Started
+Steven Huff's interactive CV, live at **[steven.lefthanddev.com](https://steven.lefthanddev.com/)**.
 
-First, run the development server:
+It is a single scrolling page: a hero, an about section, experience, education, skills, a grid of
+projects with demo videos, conference and professional-development records, and the full CV and
+master's thesis as PDFs. A couple of small interactive maths figures (a normal distribution and a
+trig curve) sit alongside the text.
 
-```bash
+## How it is built
+
+| Part | What it is |
+|---|---|
+| Site | Next.js 16 (app router) and React 19, exported as a static site (`output: 'export'`). |
+| Styling | Tailwind CSS 4, with a chalkboard theme in `src/styles/chalkboard.css`. |
+| Motion | GSAP, Framer Motion and Lenis for scroll animation and smooth scrolling. |
+| PDFs | `pdfjs-dist` renders the CV and thesis in the page. |
+| Content | Plain TypeScript files in [`src/data/`](src/data). No CMS and no database. |
+
+## Edit the content
+
+Everything on the page comes from `src/data/`, so most changes touch no components:
+
+| File | What it holds |
+|---|---|
+| `profile.ts` | Name, contact details and research and teaching interests. |
+| `experience.ts` | Jobs and roles. |
+| `education.ts` | Degrees, credentials and certificates. |
+| `skills.ts` | Skills. |
+| `projects.ts` | The project cards. Each can point at a demo video in `public/videos/`. |
+| `conferences.ts`, `courseCatalog.ts` | Conferences and the course list. |
+
+The CV and thesis PDFs are in `public/`. Replace `public/Curriculum Vitae.pdf` to update the CV.
+
+## Run it locally
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3001>. `npm run build` writes the static site to `out/`, and `npm run lint`
+runs ESLint.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo videos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Raw recordings go in `public/videos/raw/`, which git ignores. `npm run compress-videos` compresses
+them with ffmpeg into `public/videos/`, and only those compressed files are committed. The
+`scripts/record-*-demo.mjs` scripts record the demos of individual projects.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+The live site is a Cloudflare Worker with static assets. `wrangler.jsonc` serves `out/` on the
+custom domain `steven.lefthanddev.com`. It is deployed by hand, so pushing does not publish it:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm run build
+npx wrangler deploy
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`.github/workflows/deploy.yml` also builds the site for GitHub Pages on every push to the `cv`
+branch, under the `/steven` path. That copy is not currently reachable (it returns 404), so treat
+the Cloudflare deploy as the real one.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`cv` is this repository's default branch.
