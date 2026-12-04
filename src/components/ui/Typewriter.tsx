@@ -25,11 +25,17 @@ export default function Typewriter({
   const [isDeleting, setIsDeleting] = useState(false)
   const [textArrayIndex, setTextArrayIndex] = useState(0)
 
+  const [reducedMotion, setReducedMotion] = useState(false)
+
   const textArray = Array.isArray(text) ? text : [text]
   const currentText = textArray[textArrayIndex] || ''
 
   useEffect(() => {
-    if (!currentText) return
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
+  useEffect(() => {
+    if (reducedMotion || !currentText) return
 
     const timeout = setTimeout(
       () => {
@@ -54,7 +60,11 @@ export default function Typewriter({
     )
 
     return () => clearTimeout(timeout)
-  }, [currentIndex, isDeleting, displayText, currentText, speed, deleteSpeed, delay, loop, textArray.length])
+  }, [reducedMotion, currentIndex, isDeleting, displayText, currentText, speed, deleteSpeed, delay, loop, textArray.length])
+
+  if (reducedMotion) {
+    return <span className={className}>{textArray[0]}</span>
+  }
 
   return (
     <span className={className}>
