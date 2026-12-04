@@ -6,7 +6,7 @@
  * Format: route → version string (any string; change it to trigger a toast).
  */
 export const CONTENT_VERSIONS: Record<string, string> = {
-  '/projects': '2026-09-30',
+  '/projects': '2026-12-04',
   '/education': '2026-03-27b',
 }
 
@@ -27,6 +27,26 @@ export interface ContentAddition {
  */
 export const CONTENT_ADDITIONS: Record<string, ContentAddition[]> = {
   '/projects': [
+    {
+      label: 'verSHion',
+      description: 'Question banks to printed, shuffled tests. New demo video',
+      href: '/projects#section-tool-vershion',
+    },
+    {
+      label: 'opSHion',
+      description: 'Room-code classroom polls and simulations. New demo video',
+      href: '/projects#section-tool-opshion',
+    },
+    {
+      label: 'spaSHial',
+      description: 'A beginner 3D engine for the web. New demo video',
+      href: '/projects#section-tool-spashial',
+    },
+    {
+      label: '9 more tools from Left Hand Dev',
+      description: 'equaSHion, OfficeCraft, tenSHion, transformaSHion and more',
+      href: '/projects#section-tool-equashion',
+    },
     {
       label: 'L.E.A.F',
       description: 'Self-hosted plant identification that also runs in the browser',

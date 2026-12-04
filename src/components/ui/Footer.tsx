@@ -37,7 +37,24 @@ export function Footer() {
               >
                 Get in touch
               </Link>
-
+              <a
+                href="https://lefthanddev.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-70"
+                style={{ color: 'var(--color-accent)' }}
+              >
+                Left Hand Dev ↗
+              </a>
+              <a
+                href="https://github.com/shuff57"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-70"
+                style={{ color: 'var(--color-accent)' }}
+              >
+                GitHub ↗
+              </a>
             </div>
           </div>
 

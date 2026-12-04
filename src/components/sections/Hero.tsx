@@ -35,7 +35,7 @@ const statCards = [
     ],
   },
   {
-    value: '10+',
+    value: '25+',
     label: 'Tools Built',
     links: [
       { title: 'rāSHio', href: '/projects#section-tool-rashio' },
