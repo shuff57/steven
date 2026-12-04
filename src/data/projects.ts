@@ -75,7 +75,7 @@ export const projects: Project[] = [
     dateEnd: null,
     status: 'active',
     featured: true,
-    repoUrl: 'https://github.com/shuff57/O.G.R.E-OllamaGradingRubricEvaluator',
+    // repoUrl omitted — the O.G.R.E repo is private (404s for visitors)
     videoUrl: '/videos/OGRE-demo.mp4',
     type: 'tool',
   },
@@ -271,8 +271,7 @@ export const projects: Project[] = [
     dateEnd: null,
     status: 'concept',
     featured: false,
-    repoUrl: 'https://github.com/shuff57/shDev',
-    externalUrl: 'https://coder.appwrite.network/',
+    // repoUrl and externalUrl omitted — shDev repo is private and coder.appwrite.network 404s
     videoUrl: '/videos/shDev-demo.mp4',
     type: 'tool',
   },
@@ -286,7 +285,7 @@ export const projects: Project[] = [
     dateEnd: null,
     status: 'active',
     featured: true,
-    repoUrl: 'https://github.com/shuff57/shCode',
+    // repoUrl omitted — the shCode repo is private (404s for visitors)
     videoUrl: '/videos/shCode-demo.mp4',
     type: 'tool',
   },
